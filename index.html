@@ -6,50 +6,117 @@
     <title>Today you are the MAIN CHARACTER</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { --accent-red: #ff3333; --text-white: #ffffff; }
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Open Sans', sans-serif; background: #000; overflow: hidden; }
+        :root {
+            --accent-red: #ff3333;
+            --text-white: #ffffff;
+        }
 
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            font-family: 'Open Sans', sans-serif;
+            background: #000;
+            overflow: hidden;
+        }
+
+        /* Контейнер скролла */
         .snap-container {
-            width: 100%; height: 100vh;
-            overflow-y: scroll; scroll-snap-type: y mandatory; scroll-behavior: smooth;
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
         }
         .snap-container::-webkit-scrollbar { display: none; }
 
         section {
-            width: 100%; height: 100vh; scroll-snap-align: start;
-            position: relative; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; padding: 20px;
-            text-align: center; color: var(--text-white); overflow: hidden;
+            width: 100%;
+            height: 100vh;
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            color: var(--text-white);
+            overflow: hidden;
         }
 
-        .bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: 0; }
-        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 1; }
+        .bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
         .content { position: relative; z-index: 2; width: 100%; }
 
-        h1 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; font-size: 2.2rem; margin: 0; }
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            margin: 0;
+        }
 
+        /* Стиль основной карточки (Слайд 2) */
         .photo-card-main {
-            background: white; padding: 10px 10px 40px 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            transform: rotate(-2deg); margin: 0 auto 20px auto; max-width: 280px;
+            background: white;
+            padding: 10px 10px 40px 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transform: rotate(-2deg);
+            margin-bottom: 20px;
+            max-width: 280px;
+            margin-left: auto; margin-right: auto;
         }
         .photo-card-main img { width: 100%; height: 35vh; object-fit: cover; display: block; }
 
         .tg-msg {
-            background: rgba(255, 255, 255, 0.95); border-radius: 18px; padding: 15px;
-            color: #222; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            max-width: 320px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 18px;
+            padding: 15px;
+            color: #222;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 320px;
+            margin: 0 auto;
         }
 
-        .album-table { position: relative; width: 100%; height: 70vh; margin-top: 20px; }
+        /* ХАОТИЧНЫЕ ФОТО (Слайд 3) */
+        .album-table {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            margin-top: 20px;
+        }
+
         .print-photo {
-            position: absolute; background: white; padding: 5px 5px 15px 5px;
-            box-shadow: 2px 5px 15px rgba(0,0,0,0.4); width: 110px; cursor: pointer;
-            transition: transform 0.3s ease;
+            position: absolute;
+            background: white;
+            padding: 5px 5px 15px 5px;
+            box-shadow: 2px 5px 15px rgba(0,0,0,0.4);
+            width: 110px; /* Размер маленьких фоток */
+            cursor: pointer;
+            transition: transform 0.3s ease, z-index 0s;
         }
-        .print-photo img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+        .print-photo img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+        }
 
-        /* Позиции для разброса фото */
+        /* Позиции для 15 фото (разброс) */
         .p1 { top: 5%; left: 5%; transform: rotate(-10deg); }
         .p2 { top: 2%; right: 8%; transform: rotate(15deg); }
         .p3 { top: 15%; left: 35%; transform: rotate(5deg); }
@@ -66,14 +133,24 @@
         .p14 { top: 5%; left: 45%; transform: rotate(-5deg); }
         .p15 { bottom: 5%; right: 35%; transform: rotate(15deg); }
 
-        .print-photo.active { transform: scale(2.2) rotate(0deg) !important; z-index: 999 !important; }
+        /* Эффект при нажатии */
+        .print-photo.active {
+            transform: scale(2) rotate(0deg) !important;
+            z-index: 999 !important;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        }
 
-        .scroll-hint { position: absolute; bottom: 20px; animation: bounce 2s infinite; font-size: 12px; opacity: 0.8; z-index: 5; }
-        @keyframes bounce { 0%, 100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+        .scroll-hint {
+            position: absolute; bottom: 20px;
+            animation: bounce 2s infinite;
+            font-size: 12px; opacity: 0.8; z-index: 5;
+        }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} }
 
         .btn-steam {
-            background: #fff; color: #000; padding: 20px; border-radius: 15px; 
-            font-weight: 900; text-transform: uppercase; margin-top: 20px;
+            background: #fff; color: #000; padding: 20px; 
+            border-radius: 15px; font-weight: 900; 
+            text-transform: uppercase; margin-top: 20px;
         }
     </style>
 </head>
@@ -81,6 +158,7 @@
 
 <div class="snap-container">
     
+    <!-- Слайд 1 -->
     <section>
         <div class="bg" style="background-image: url('https://i.playground.ru/i/screenshot/226015/sky_children_of_the_light.jpg');"></div>
         <div class="overlay"></div>
@@ -90,25 +168,29 @@
         <div class="scroll-hint">Листай вниз 👇</div>
     </section>
 
+    <!-- Слайд 2 -->
     <section>
         <div class="bg" style="background-image: url('https://avatars.mds.yandex.net/i?id=7d19a0e8d6fa5c303636943fef0f11db_l-11464670-images-thumbs&n=13');"></div>
         <div class="overlay"></div>
         <div class="content">
             <div class="photo-card-main">
-                <img src="" alt="Main">
+                <img src="" alt="You">
             </div>
             <div class="tg-msg">
-                <b>С днем рождения!</b> ❤️ Желаем тебе всегда оставаться в центре внимания!
+                <b>С днем рождения!</b> ❤️<br>
+                Мы всей нашей дружной компанией хотим пожелать тебе, чтобы жизнь была наполнена только яркими моментами, искренним смехом и исполнением всех самых дерзких желаний.Ты — душа нашей компании, и мы очень ценим, что ты у нас есть. Оставайся такой же крутой, открытой и настоящей. Мы всегда рядом и всегда за тебя! Любим! ❤️
             </div>
         </div>
-        <div class="scroll-hint">Наши воспоминания 👇</div>
+        <div class="scroll-hint">Наши моменты 👇</div>
     </section>
 
-    <section style="background: #000;">
+    <!-- Слайд 3: ХАОТИЧНЫЙ АЛЬБОМ -->
+    <section style="background: #0a0a0a;">
+        <div class="overlay" style="background: radial-gradient(circle, #222 0%, #000 100%);"></div>
         <div class="content">
             <h1 style="font-size: 1.5rem; letter-spacing: 3px;">MEMORIES</h1>
             <div class="album-table">
-                <!-- ВСТАВЛЯЙ ССЫЛКИ СЮДА -->
+                <!-- 15 фото-карточек -->
                 <div class="print-photo p1"><img src=""></div>
                 <div class="print-photo p2"><img src=""></div>
                 <div class="print-photo p3"><img src=""></div>
@@ -125,23 +207,26 @@
                 <div class="print-photo p14"><img src=""></div>
                 <div class="print-photo p15"><img src=""></div>
             </div>
+            <p style="font-size: 10px; opacity: 0.5; margin-top: 10px;">(тыкни на фото, чтобы рассмотреть)</p>
         </div>
         <div class="scroll-hint">И подарок... 👇</div>
     </section>
 
+    <!-- Слайд 4 -->
     <section>
         <div class="bg" style="background-image: url('https://thatgamecompany.com/wp-content/uploads/sky_game-google_play_launch-2kidsbespokeBig.jpg');"></div>
         <div class="overlay" style="background: rgba(204, 0, 0, 0.7);"></div>
         <div class="content">
-            <h1>SURPRISE!</h1>
-            <p>Проверь свой Steam, там кое-что есть! 🎁</p>
-            <div class="btn-steam">Go to Steam 🚀</div>
+            <h1 style="font-size: 3rem;">ОУ ЩИТ!</h1>
+            <p style="font-size: 1.2rem; margin: 20px 0;">Ты думала, что мы оставим тебя без подарков? </p>
+            <div class="btn-steam">Они уже в Steam, проверь аккаунт! 🎁🚀</div>
         </div>
     </section>
 
 </div>
 
 <script>
+    // Скрипт для увеличения фото при нажатии
     const photos = document.querySelectorAll('.print-photo');
     photos.forEach(photo => {
         photo.addEventListener('click', () => {
@@ -154,6 +239,7 @@
         });
     });
 
+    // Летающие сердечки
     function createHeart() {
         const heart = document.createElement('div');
         heart.innerHTML = '❤️';
@@ -161,7 +247,7 @@
         heart.style.left = Math.random() * 100 + 'vw';
         heart.style.top = '100vh';
         heart.style.fontSize = Math.random() * 20 + 10 + 'px';
-        heart.style.zIndex = '1000';
+        heart.style.zIndex = '10';
         heart.style.transition = 'all 4s linear';
         document.body.appendChild(heart);
         setTimeout(() => { heart.style.top = '-10vh'; heart.style.opacity = '0'; }, 100);
@@ -169,5 +255,6 @@
     }
     setInterval(createHeart, 600);
 </script>
+
 </body>
 </html>
